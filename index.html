@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterFlow - Smart Water Tank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Bingkai HP -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8fd3f4" />
+        <stop offset="1" stop-color="#2f8fd8" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main class="phone">
+
+    <!-- 1. SPLASH -->
+    <section id="splash" class="screen active">
+      <div class="splash-center">
+        <svg class="logo logo-big" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6 C32 6 17 26 17 38 a15 15 0 0 0 30 0 C47 26 32 6 32 6z" fill="url(#drop)" />
+          <path d="M10 44 C14 56 28 60 40 56 C48 53 54 47 54 40" fill="none" stroke="#1f3b8a" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <h1 class="splash-title">WaterFlow</h1>
+      </div>
+      <svg class="wave" viewBox="0 0 360 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60 C60 20 110 90 180 60 C250 30 300 70 360 40 L360 160 L0 160Z" fill="#7fe0ea" />
+        <path d="M0 90 C70 60 120 120 190 95 C260 70 310 100 360 80 L360 160 L0 160Z" fill="#2c9ad6" />
+        <path d="M0 120 C80 100 140 140 210 125 C280 110 320 130 360 118 L360 160 L0 160Z" fill="#1a5fae" />
+      </svg>
+    </section>
+
+    <!-- 2. LOGIN -->
+    <section id="login" class="screen">
+      <svg class="logo logo-small" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 6 C32 6 17 26 17 38 a15 15 0 0 0 30 0 C47 26 32 6 32 6z" fill="url(#drop)" />
+        <path d="M10 44 C14 56 28 60 40 56 C48 53 54 47 54 40" fill="none" stroke="#1f3b8a" stroke-width="4" stroke-linecap="round" />
+      </svg>
+
+      <h2 class="login-title">Selamat Datang</h2>
+      <p class="login-sub">Masuk untuk memantau Smart Water Tank</p>
+
+      <form id="loginForm" novalidate>
+        <label for="user">Email atau Username</label>
+        <input id="user" type="text" class="field" placeholder="nama@email.com" autocomplete="username" />
+
+        <label for="pass">Password</label>
+        <div class="pass-wrap">
+          <input id="pass" type="password" class="field" placeholder="Masukkan password" autocomplete="current-password" />
+          <button type="button" id="togglePass" class="eye" aria-label="Tampilkan password">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" /><circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        <a href="#" class="forgot" id="forgot">Lupa password?</a>
+
+        <p id="loginError" class="error" hidden>Email/username dan password wajib diisi.</p>
+        <button type="submit" class="btn btn-login">Masuk</button>
+      </form>
+
+      <p class="login-footer">WaterFlow</p>
+    </section>
+
+    <!-- 3 & 5. BERANDA -->
+    <section id="home" class="screen">
+      <div class="content">
+        <p class="brand">WaterFlow</p>
+        <h2 class="hello">Halo!!</h2>
+
+        <div id="alertBanner" class="alert-banner" hidden>
+          <strong>Batas maksimum tercapai</strong>
+          <span>Alarm berbunyi, pengisian diberhentikan otomatis</span>
+        </div>
+
+        <div class="card level-card">
+          <div class="tank"><div class="tank-fill" data-fill></div><div class="tank-line" data-line></div></div>
+          <div class="level-info">
+            <p class="muted">Ketinggian air</p>
+            <p class="big"><span data-level>68</span> cm</p>
+            <p class="muted">Batas maksimum <span data-max>90</span> cm</p>
+            <span id="badge" class="badge badge-ok">Aman</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card mini" id="miniStatus"><p class="mini-label">Status air</p><p id="valStatus">Batas belum tercapai</p></div>
+          <div class="card mini"><p class="mini-label">Pompa</p><p id="valPump">Mengisi</p></div>
+          <div class="card mini"><p class="mini-label">Alarm</p><p id="valAlarm">Siaga</p></div>
+          <div class="card mini" id="miniSensor"><p class="mini-label">Sensor</p><p>Terhubung</p></div>
+        </div>
+
+        <button class="btn btn-main" id="goSet" type="button">Atur batas maksimum</button>
+      </div>
+    </section>
+
+    <!-- 4. ATUR BATAS -->
+    <section id="limit" class="screen">
+      <div class="content">
+        <header class="topbar">
+          <button class="back" id="backBtn" type="button" aria-label="Kembali">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+          </button>
+          <h2>Atur batas maksimum</h2>
+        </header>
+
+        <div class="card level-card">
+          <div class="tank"><div class="tank-fill" data-fill></div><div class="tank-line" data-line></div></div>
+          <div class="level-info">
+            <p class="muted">Ketinggian saat ini</p>
+            <p class="big"><span data-level>68</span> cm</p>
+            <p class="red-note">-- Batas Maksimum</p>
+          </div>
+        </div>
+
+        <div class="card input-card">
+          <label for="maxInput">Batas maksimum ketinggian (cm)</label>
+          <input id="maxInput" type="number" inputmode="numeric" min="10" max="100" class="field field-blue" value="90" />
+          <p class="help">Saat air mencapai batas ini, alarm berbunyi dan pengisian berhenti otomatis</p>
+          <p id="limitError" class="error" hidden>Masukkan angka antara 10 dan 100.</p>
+        </div>
+
+        <button class="btn btn-main" id="saveBtn" type="button">Simpan batas</button>
+      </div>
+    </section>
+
+    <!-- PROFIL (sederhana) -->
+    <section id="profile" class="screen">
+      <div class="content">
+        <p class="brand">WaterFlow</p>
+        <h2 class="hello">Profil</h2>
+        <div class="card input-card">
+          <p class="muted">Masuk sebagai</p>
+          <p id="profName" class="prof-name">Pengguna</p>
+        </div>
+        <button class="btn btn-main" id="logoutBtn" type="button">Keluar</button>
+      </div>
+    </section>
+
+    <!-- Navigasi bawah -->
+    <nav id="bottomNav" class="bottom-nav" hidden>
+      <button data-go="home" class="active" type="button">Beranda</button>
+      <button data-go="limit" type="button">Atur Batas</button>
+      <button data-go="profile" type="button">Profil</button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+  </main>
+
+  <!-- Panel simulasi (di luar HP, hanya untuk demo) -->
+  <aside class="sim">
+    <p>Simulasi sensor</p>
+    <button id="simUp" type="button">Air naik +8 cm</button>
+    <button id="simDown" type="button">Air turun -8 cm</button>
+    <button id="simReset" type="button">Reset (68 cm)</button>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
